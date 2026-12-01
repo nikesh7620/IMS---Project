@@ -1,3 +1,4 @@
+
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -17,12 +18,13 @@ export class LoginComponent {
   rememberMe = false;
 
   showPassword = false;
+
   selectedLanguage = 'English';
 
   isLoading = false;
   errorMessage = '';
 
-  languages = ['English', 'Afrikaans', 'Zulu'];
+  languages = ['English'];
 
   constructor(
     private router: Router,
@@ -53,6 +55,7 @@ export class LoginComponent {
       this.employeeId.trim(),
       this.password
     ).subscribe({
+
       next: (response) => {
 
         this.authService.saveSession(
@@ -63,6 +66,7 @@ export class LoginComponent {
         this.isLoading = false;
 
         this.router.navigate(['/dashboard']);
+
       },
 
       error: (error) => {
@@ -72,15 +76,25 @@ export class LoginComponent {
         this.errorMessage =
           error.error?.message ||
           'Unable to login. Please try again.';
+
       }
+
     });
+
   }
 
   forgotPassword(): void {
-    alert('Forgot Password functionality will be implemented.');
+
+    alert(
+      'Forgot Password functionality will be implemented.'
+    );
+
   }
 
   togglePassword(): void {
+
     this.showPassword = !this.showPassword;
+
   }
+
 }
